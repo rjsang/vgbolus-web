@@ -1,46 +1,168 @@
-# Getting Started with Create React App
+# VgBolus Web
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React TypeScript web application for calculating insulin bolus recommendations. This frontend provides an intuitive interface for the VgBolus calculation methods, designed for educational purposes in understanding insulin dosing calculations.
+
+**⚠️ Important**: This is for educational/demonstration purposes only - never use for actual medical decisions.
+
+## Features
+
+- **Method A Calculator**: For high fat (>40g) and high protein (>25g) meals
+- **Warsaw Method Calculator**: General protein/fat calculation
+- Responsive design optimized for medical use
+- Real-time calculation results
+- Input validation and error handling
+- Clean, accessible user interface
+
+## Technology Stack
+
+- **React 19** with TypeScript
+- **React Router** for navigation
+- **Axios** for API communication
+- **CSS Modules** for styling
+- **Node.js** and npm for development
+
+## Quick Start
+
+### Prerequisites
+
+- Node.js 18+ and npm
+- VgBolus Backend running on `http://localhost:8080`
+
+### Installation and Setup
+
+```bash
+# Clone the repository
+git clone git@github.com:rjsang/vgbolus-web.git
+cd vgbolus-web
+
+# Install dependencies
+npm install
+
+# Start development server
+npm start
+```
+
+The application will open at `http://localhost:3000`
+
+### Backend Integration
+
+This frontend connects to the VgBolus Backend API. Ensure the backend is running:
+
+```bash
+# In a separate terminal, start the backend
+cd ../vgbolus-backend
+mvn spring-boot:run
+```
 
 ## Available Scripts
 
-In the project directory, you can run:
+### Development
+```bash
+npm start          # Start development server
+npm test           # Run tests
+npm run build      # Build for production
+```
 
-### `npm start`
+### Dependencies
+```bash
+npm install        # Install all dependencies
+npm install <pkg>  # Add new dependency
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Application Structure
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+```
+src/
+├── components/           # Reusable UI components
+│   ├── BolusResults.tsx     # Results display component
+│   ├── Navigation.tsx       # Navigation bar
+│   └── NutritionForm.tsx    # Input form component
+├── pages/               # Route-specific pages
+│   ├── HomePage.tsx         # Landing page
+│   ├── BolusCalculatorPage.tsx    # Method A calculator
+│   └── WarsawCalculatorPage.tsx   # Warsaw method calculator
+├── services/            # API integration
+│   └── api.ts              # HTTP client and API calls
+├── types/               # TypeScript definitions
+│   └── api.ts              # API request/response types
+└── App.tsx              # Main application component
+```
 
-### `npm test`
+## Calculation Methods
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Method A (Dual Bolus)
+**Best for:** High fat (>40g) and high protein (>25g) meals
 
-### `npm run build`
+**Input Fields:**
+- Carbohydrates (g)
+- Protein (g)  
+- Fat (g)
+- Carb-to-insulin ratio
+- Correction factor
+- Target blood glucose
+- Current blood glucose
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+**Results:**
+- Total insulin units
+- Immediate insulin (for carbs + correction)
+- Delayed insulin (for protein/fat)
+- Delay timing
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Warsaw Method
+**Best for:** General meals with moderate protein/fat
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**Input Fields:**
+- Carbohydrates (g)
+- Protein (g)
+- Fat (g)
+- Carb-to-insulin ratio
+- Correction factor
+- Target blood glucose
+- Current blood glucose
 
-### `npm run eject`
+**Results:**
+- Total insulin units
+- Carbohydrate bolus
+- Protein/fat bolus
+- Correction bolus
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## API Integration
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The frontend communicates with the backend through these endpoints:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+- `POST /api/bolus/calculate` - Method A calculations
+- `POST /api/warsaw/calculate` - Warsaw method calculations
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+All calculations are performed server-side for accuracy and consistency.
 
-## Learn More
+## Responsive Design
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The application is optimized for:
+- Desktop browsers
+- Tablet devices
+- Mobile phones
+- Accessibility standards
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Development Notes
+
+- TypeScript enabled for type safety
+- CSS Modules for scoped styling
+- Axios for HTTP requests with error handling
+- React Router for client-side navigation
+- Form validation for user input
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test with the backend API
+5. Submit a pull request
+
+## Related Projects
+
+- **[VgBolus Backend](https://github.com/rjsang/vgbolus-backend)** - Spring Boot REST API
+
+## License
+
+This project is for educational purposes only. Not intended for actual medical use.
